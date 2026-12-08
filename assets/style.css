@@ -721,3 +721,48 @@ body { background: #0a2540; }
 /* 1-ekran foni: surat ranglari ko'rinsin, faqat matn tomoni to'qroq */
 body #bosh .hero::after { background: linear-gradient(90deg, rgba(5,22,40,.88) 0%, rgba(5,22,40,.62) 45%, rgba(5,22,40,.15) 100%), linear-gradient(0deg, rgba(5,22,40,.75) 0%, rgba(5,22,40,0) 40%); }
 #bosh .hero-bg { filter: saturate(1.15) contrast(1.05); }
+
+/* ===== Yangi dizayn: ichki sahifalar (ma'lumotlar o'zgarmagan) ===== */
+/* Tepada surat ochiq ko'rinadi, pastga to'q ko'kka silliq o'tadi */
+.page-bg::after { background: linear-gradient(180deg, rgba(4,20,38,.35) 0%, rgba(4,20,38,.55) 260px, rgba(6,26,48,.9) 620px, #071c33 100%); }
+.view.page .page-banner { min-height: 340px; align-items: flex-end; }
+.view.page .page-banner .wrap { padding-bottom: 40px; }
+.view.page .page-banner h1 { position: relative; padding-bottom: 18px; margin-bottom: 14px; letter-spacing: -.02em; }
+.view.page .page-banner h1::after { content: ""; position: absolute; left: 0; bottom: 0; width: 84px; height: 5px; border-radius: 3px; background: var(--accent-2); }
+.view.page .page-banner p { max-width: 640px; }
+.view.page .page-banner .back { background: rgba(4,20,38,.55); border: 1px solid rgba(255,255,255,.35); }
+
+/* Bo'lim sarlavhalari: chap tomonda yashil chiziq */
+.view.page .head:not(.center) { border-left: 5px solid var(--accent-2); padding-left: 18px; }
+.view.page .eyebrow { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(166,228,127,.16); border: 1px solid rgba(166,228,127,.45); color: var(--accent-2); letter-spacing: .08em; }
+.view.page .head.center .eyebrow { margin-bottom: 10px; }
+
+/* Kartochkalar: yengil yuza, yuqorida yashil chiziq, hover'da ko'tariladi */
+.view.page .pack, .view.page .who-card, .view.page .doc, .view.page .review, .view.page .step,
+.view.page .room, .view.page .extra div, .view.page .contact-card, .view.page .faq details {
+  background: linear-gradient(180deg, rgba(14,48,82,.78), rgba(8,30,54,.86));
+  border: 1px solid rgba(255,255,255,.16);
+  border-top: 3px solid var(--accent-2);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  transition: transform .18s ease, border-color .18s ease;
+}
+.view.page .pack:hover, .view.page .who-card:hover, .view.page .doc:hover, .view.page .review:hover, .view.page .step:hover, .view.page .room:hover { transform: translateY(-3px); border-color: rgba(166,228,127,.7); }
+.view.page .pack.best, .view.page .who-main { background: linear-gradient(180deg, rgba(36,92,60,.85), rgba(10,44,40,.92)); border: 2px solid var(--accent-2); box-shadow: 0 14px 34px rgba(0,0,0,.35), 0 0 0 4px rgba(166,228,127,.12); }
+.view.page .faq details { border-top-width: 1px; border-left: 4px solid var(--accent-2); }
+.view.page .faq details[open] { background: linear-gradient(180deg, rgba(22,66,104,.85), rgba(8,30,54,.9)); }
+
+/* Narx va raqamlar */
+.view.page .room strong, .view.page .price b { color: var(--accent-2); }
+.view.page .step::before { width: 48px; height: 48px; font-size: 22px; box-shadow: 0 0 0 6px rgba(166,228,127,.18); }
+.view.page .incl-item { background: rgba(8,30,54,.7); border: 1px solid rgba(255,255,255,.14); border-left: 4px solid var(--accent-2); border-radius: 14px; padding: 14px 16px; }
+.view.page .incl-item .n { color: var(--accent-2); font-weight: 800; }
+.view.page .incl-photos img { border-radius: 18px; border: 2px solid rgba(255,255,255,.3); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+.view.page .strip a { border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,.3); }
+.view.page .doc .av { background: var(--accent-2); color: #0a2540; width: 64px; height: 64px; font-size: 26px; }
+
+/* Pastki "Oldingi / Keyingi" va qo'ng'iroq paneli */
+.view.page .pg { background: rgba(8,30,54,.82); border: 1px solid rgba(255,255,255,.22); border-radius: 16px; box-shadow: 0 8px 22px rgba(0,0,0,.25); transition: border-color .18s, transform .18s; }
+.view.page .pg:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+.view.page .view-cta { background: linear-gradient(90deg, #12532f, #0e3d5e); border-top: 3px solid var(--accent-2); }
+@media (max-width: 560px) { .view.page .page-banner { min-height: 280px; } .view.page .head:not(.center) { padding-left: 14px; } }
