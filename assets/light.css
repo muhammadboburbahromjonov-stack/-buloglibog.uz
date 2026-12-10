@@ -102,3 +102,47 @@ body .view.page .pack, body .view.page .who-card, body .view.page .step, body .v
 body .view.page .page-banner h1 { font-size: clamp(38px, 5.8vw, 64px); }
 body .view.page .section { padding-top: 28px; padding-bottom: 28px; }
 html { scroll-behavior: smooth; }
+
+/* ===== Animatsiyalar (yengil: faqat transform va opacity) ===== */
+.m { opacity: 0; transform: translateY(22px) scale(.985); transition: opacity .6s ease var(--d, 0ms), transform .6s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+.m.m-in { opacity: 1; transform: none; }
+.hcard.m.m-in:hover, .view.page .pack.m.m-in:hover, .view.page .who-card.m.m-in:hover, .view.page .doc.m.m-in:hover, .view.page .review.m.m-in:hover, .view.page .step.m.m-in:hover, .view.page .room.m.m-in:hover { transform: translateY(-5px); transition-delay: 0ms; }
+
+/* Bosh sahifa 1-ekran: matn birin-ketin chiqadi, surat sekin yaqinlashadi */
+@keyframes riseIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+.hero .wrap > * { animation: riseIn .8s cubic-bezier(.2,.7,.2,1) both; }
+.hero .wrap > *:nth-child(2) { animation-delay: .08s; }
+.hero .wrap > *:nth-child(3) { animation-delay: .16s; }
+.hero .wrap > *:nth-child(4) { animation-delay: .26s; }
+.hero .wrap > *:nth-child(5) { animation-delay: .36s; }
+.hero .wrap > *:nth-child(6) { animation-delay: .46s; }
+.hero .wrap > *:nth-child(7) { animation-delay: .56s; }
+.hero-bg { animation: slowZoom 22s ease-in-out infinite alternate; will-change: transform; transform-origin: 60% 50%; }
+.page-banner h1, .page-banner p, .page-banner .back { animation: riseIn .7s cubic-bezier(.2,.7,.2,1) both; }
+.page-banner p { animation-delay: .12s; }
+.view.active { animation: viewIn .4s ease; }
+
+/* Tugmalar */
+.btn, .sbtn, .hcard-go { transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.97); }
+.hcard-go span { display: inline-block; transition: transform .2s ease; }
+.hcard:hover .hcard-go span { transform: translateX(5px); }
+.hcard-ico { transition: transform .25s ease; }
+.hcard:hover .hcard-ico { transform: scale(1.1) rotate(-6deg); }
+
+/* "Joy band qilish" tugmasi yengil nur taratadi */
+@keyframes ring { 0% { transform: scale(1); opacity: .55; } 80%, 100% { transform: scale(1.35, 1.7); opacity: 0; } }
+.header-cta .btn-sun { position: relative; }
+.header-cta .btn-sun::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--g); z-index: -1; animation: ring 2.6s ease-out infinite; pointer-events: none; }
+.hero-actions .btn-sun { position: relative; }
+.hero-actions .btn-sun::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #c4f09f; z-index: -1; animation: ring 2.6s ease-out 1s infinite; pointer-events: none; }
+
+/* Savollar ochilishi */
+.faq details[open] p { animation: riseIn .35s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m { opacity: 1; transform: none; transition: none; }
+  .hero .wrap > *, .hero-bg, .page-banner h1, .page-banner p, .page-banner .back, .view.active, .header-cta .btn-sun::after, .hero-actions .btn-sun::after { animation: none !important; }
+}
