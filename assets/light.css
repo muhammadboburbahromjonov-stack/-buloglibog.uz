@@ -84,3 +84,21 @@ body .view.page .btn-green, body .view.page .who-card a.btn, body .view.page a.b
 body .view.page .page-banner .wrap { padding-bottom: 90px; }
 @media (max-width: 560px) { .page-bg { height: 400px; } body .view.page .page-banner { min-height: 400px; } body .view.page .page-banner .wrap { padding-bottom: 80px; } }
 body .mbar .btn-green { background: var(--g-dark); color: #fff; }
+
+/* ===== Sayqal: til tugmasi, sarlavhalar, kartochkalar ===== */
+body .lang { background: #fff; border: 1px solid #cfdcc4; }
+body .lang a { color: var(--mut2); }
+body .lang a.on { background: var(--g); color: #fff; }
+.hs-head h2, .hs-head h1 { letter-spacing: -.02em; }
+.hs-head h2 { position: relative; padding-bottom: 16px; font-size: clamp(38px, 5.2vw, 62px); }
+.hs-head h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 76px; height: 5px; border-radius: 3px; background: #c4f09f; }
+.hcard { border-radius: 28px; padding: 28px 30px; }
+.hcard-ico { width: 58px; height: 58px; font-size: 30px; background: var(--g-soft); box-shadow: inset 0 0 0 2px #cfe6c2; }
+.hcard-go { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: var(--g-soft); width: fit-content; }
+.hcard:hover .hcard-go { background: var(--g); color: #fff; }
+.hero-facts { border-radius: 22px; overflow: hidden; box-shadow: 0 14px 34px rgba(8,30,16,.28); }
+.hero h1 { letter-spacing: -.02em; }
+body .view.page .pack, body .view.page .who-card, body .view.page .step, body .view.page .doc, body .view.page .review { padding: 30px 28px; }
+body .view.page .page-banner h1 { font-size: clamp(38px, 5.8vw, 64px); }
+body .view.page .section { padding-top: 28px; padding-bottom: 28px; }
+html { scroll-behavior: smooth; }
