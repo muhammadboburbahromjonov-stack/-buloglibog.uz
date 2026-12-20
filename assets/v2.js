@@ -108,8 +108,12 @@
       nq[cur].classList.remove('is-active'); sl[cur].classList.remove('is-active');
       cur=n; zum(n); sl[n].classList.add('is-active'); nq[n].classList.add('is-active');
     }
-    function yurgiz(){ clearInterval(taymer); if(!tinch) taymer=setInterval(function(){ ochiq(cur+1); },MUD); }
-    nq.forEach(function(b,i){ b.addEventListener('click',function(){ ochiq(i); yurgiz(); }); });
+    function tayyorlab(n){ // surat to'liq ochilgach almashadi, kadr tutilib qolmaydi
+      var i=sl[(n+sl.length)%sl.length]; if(!i.getAttribute('src')) return;
+      i.decode?i.decode().then(function(){ ochiq(n); },function(){ ochiq(n); }):ochiq(n);
+    }
+    function yurgiz(){ clearInterval(taymer); if(!tinch) taymer=setInterval(function(){ if(!hero.classList.contains('jim')) tayyorlab(cur+1); },MUD); }
+    nq.forEach(function(b,i){ b.addEventListener('click',function(){ tayyorlab(i); yurgiz(); }); });
     d.addEventListener('visibilitychange',function(){ d.hidden?clearInterval(taymer):yurgiz(); });
     if(tinch) $('.hero-dots').classList.add('paused');
     zum(0); yurgiz();
