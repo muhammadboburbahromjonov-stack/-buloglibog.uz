@@ -643,3 +643,94 @@ header.site.scrolled .header-row{padding-left:28px;padding-right:28px;}
 @media (max-width:1280px){html[lang=ru] nav.links{gap:14px;}}
 @media (max-width:760px){.hero{min-height:calc(100svh - 180px) !important;}}
 @media (max-width:560px){header.site.scrolled .header-row{padding-left:20px;padding-right:20px;}}
+
+/* ===== harakat: kuchliroq va silliqroq ===== */
+@view-transition{navigation:auto;}
+:root{--ease-soft:cubic-bezier(.22,1,.36,1);}
+/* yig'ma ochilish: idish o'zi turadi, ichidagilar navbat bilan keladi */
+html.js .reveal.bolak{opacity:1;transform:none;transition:none;}
+html.js .bolak .kel,html.js .masonry .kel{opacity:0;transform:translate3d(0,38px,0);transition:opacity 1s ease var(--d,0ms),transform 1.3s var(--ease-soft) var(--d,0ms);}
+html.js .bolak .kel.yon{transform:translate3d(90px,0,0);}
+html.js .bolak.is-visible .kel,html.js .masonry .kel.is-visible{opacity:1;transform:none;}
+.soz{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.08em .04em .16em;margin:-.08em -.04em -.16em;}
+.soz i{display:inline-block;font-style:normal;transform:translate3d(0,115%,0) rotate(4deg);transform-origin:0 100%;transition:transform 1.25s var(--ease-soft) var(--d,0ms);}
+.bolak.is-visible .soz i,html.tayyor .hero .soz i{transform:none;}
+html.tayyor .hero .soz i{animation:sozKel 1.4s var(--ease-soft) calc(var(--d) + .35s) both;transition:none;}
+@keyframes sozKel{from{transform:translate3d(0,115%,0) rotate(4deg);}}
+html.js .reveal-stagger > *{transform:translate3d(0,44px,0);}
+html.js .reveal-stagger.is-visible > *{transform:none;}
+html.js .img-reveal{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.76,0,.24,1);transform:none;}
+html.js .img-reveal.is-visible{clip-path:inset(0);}
+html.js .intro-pics > div:nth-child(2) .img-reveal{transition-delay:.16s;}
+html.js .img-reveal img{transform:scale(1.32);transition:transform 2.2s var(--ease-soft);}
+html.js .img-reveal.is-visible img{transform:scale(1.15);}
+/* birinchi ekran */
+.hero-inner > *,.hero-main > h1{animation:none;}
+.hero-peek{animation:heroUp 1.5s var(--ease-soft) .9s both;}
+.hero-main > *:nth-child(1){animation-delay:.2s;} .hero-main > *:nth-child(3){animation-delay:.85s;}
+.hero-bg .slide,.hero-bg .slide.is-active{animation:none;transform:scale(1.01);transition:opacity 2.2s cubic-bezier(.45,0,.2,1);will-change:opacity,transform;}
+.hero-stats{background:rgba(6,16,28,.74);backdrop-filter:none;-webkit-backdrop-filter:none;}
+.hero-peek{background:rgba(6,16,28,.66);backdrop-filter:none;-webkit-backdrop-filter:none;}
+.jim,.jim *,.jim:after{animation-play-state:paused !important;}
+/* tepa chiziq o'qilgan joyni ko'rsatadi */
+header.site.scrolled{background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none;}
+header.site:after{transform:scaleX(var(--yol,0));transform-origin:0 50%;height:3px;bottom:-2px;opacity:1;}
+/* kartalar va ro'yxatlar */
+.dir-card:hover .go{letter-spacing:.01em;} .dir-card .go{transition:transform .6s var(--ease-soft),color .4s ease;} .dir-card:hover .go{transform:translate3d(8px,0,0);}
+.pkg-card{transition:transform .7s var(--ease-soft),box-shadow .7s var(--ease-soft),border-color .5s ease,background-color .4s ease;}
+@media (hover:hover){.pkg-card:hover{transform:translate3d(0,-8px,0);box-shadow:0 26px 40px -28px rgba(7,40,70,.5);z-index:1;}}
+.doc-row:hover{padding-left:0;} .doc-row h4{transition:transform .6s var(--ease-soft),color .4s ease;} .doc-row:hover h4{transform:translate3d(12px,0,0);color:#8fd0ea;}
+table.rooms tbody td{transition:background-color .4s ease;} table.rooms tbody tr:hover td{background:var(--surface-2);}
+.btn-fill,.btn-ghost{transition:transform .5s var(--ease-soft),background-color .4s ease,border-color .4s ease;} .btn-fill:active,.btn-ghost:active{transform:scale(.97);}
+/* galereya */
+.gal-scroll{cursor:grab;overflow-x:auto;} .gal-scroll.surilyapti{scroll-snap-type:none;scroll-behavior:auto;} .gal-scroll.ushlandi{cursor:grabbing;user-select:none;}
+.gal-card figure img{transition:transform 1.4s var(--ease-soft);} .ushlandi .gal-card img{transform:scale(1.03);}
+/* savollar */
+.faq-item[open] p{animation:none;} .faq-item p{opacity:0;transform:translate3d(0,-8px,0);transition:opacity .45s ease,transform .6s var(--ease-soft);} .faq-item.ochiq p,html:not(.js) .faq-item p{opacity:1;transform:none;}
+.faq-item[open] summary:after{transform:none;} .faq-item.ochiq summary:after{transform:rotate(45deg);} .faq-item summary:after{transition:transform .5s var(--ease-soft);}
+.faq-item summary{transition:color .3s ease;} .faq-item summary:hover{padding-left:0;color:var(--accent-deep);}
+/* telefon menyusi */
+@media (max-width:1120px){
+  nav.links{display:flex !important;max-height:none !important;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .65s var(--ease-soft),visibility 0s .65s;}
+  .menu-open nav.links{visibility:visible;clip-path:inset(0);transition:clip-path .65s var(--ease-soft);}
+  nav.links a{opacity:0;transform:translate3d(0,-14px,0);transition:opacity .3s ease,transform .3s ease;}
+  .menu-open nav.links a{opacity:1;transform:none;transition:opacity .5s ease calc(var(--n)*40ms + 80ms),transform .7s var(--ease-soft) calc(var(--n)*40ms + 80ms);}
+}
+/* suv bo'limi */
+.water:after{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(38% 30% at 30% 40%,rgba(39,157,198,.20),transparent 70%),radial-gradient(34% 34% at 75% 65%,rgba(7,87,164,.34),transparent 70%);animation:suvNur 16s ease-in-out infinite alternate;will-change:transform;}
+.water-grid{position:relative;z-index:1;}
+@keyframes suvNur{from{transform:translate3d(-5%,3%,0) scale(1);}to{transform:translate3d(6%,-4%,0) scale(1.14);}}
+html.js .well .w-fill{transition:none;}
+html.js .well.reveal:not(.is-visible) .w-fill{transform:scaleY(0);}
+.sath{opacity:0;transition:opacity .6s ease;} .kotarilmoqda .sath{opacity:1;}
+.oqim rect{animation:oqim 2.6s linear infinite;} @keyframes oqim{to{transform:translate3d(0,-120px,0);}}
+.oqim{opacity:0;transition:opacity 1.2s ease;} .kotarilmoqda .oqim,.toldi .oqim{opacity:1;}
+.bubbles{opacity:0;transition:opacity 1s ease;} .toldi .bubbles{opacity:1;}
+.otilma path{fill:none;stroke-linecap:round;opacity:0;transition:opacity 1.2s ease;}
+.otilma .tana{stroke:#4bb6dc;stroke-width:3.4;} .toldi .otilma .tana{opacity:.5;}
+.otilma .jilo{stroke:#d6f2fc;stroke-width:2;stroke-dasharray:5 15;animation:jilo 1s linear infinite;} .toldi .otilma .jilo{opacity:.95;}
+@keyframes jilo{to{stroke-dashoffset:-20;}}
+.well.is-visible .ripple{animation:none;} .well.toldi .ripple{animation:ripple 2.8s cubic-bezier(.2,.6,.4,1) infinite;} .well.toldi .r2{animation-delay:1.4s;}
+.well-badge{transition:background-color .6s ease;} .kotarilmoqda .well-badge{background:#0a6fb0;}
+.well-badge b{font-variant-numeric:tabular-nums;}
+/* surat oynasi */
+.lb.open{animation:lbKel .4s ease both;} .lb.open img{animation:lbRasm .7s var(--ease-soft) both;}
+@keyframes lbKel{from{opacity:0;}} @keyframes lbRasm{from{opacity:0;transform:scale(.94);}}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none;}
+  html.js .bolak .kel,.soz i,html.js .reveal,html.js .img-reveal{opacity:1 !important;transform:none !important;clip-path:none !important;}
+  .faq-item p{opacity:1;transform:none;}
+}
+html.js:not(.tayyor) .hero h1{opacity:0;}
+/* suratlar yorqin ko'rinsin: parda faqat yozuv ostida */
+.hero-scrim{background:radial-gradient(90% 75% at 0% 100%,rgba(4,16,30,.78) 0%,rgba(4,16,30,.42) 45%,rgba(4,16,30,0) 75%),linear-gradient(180deg,rgba(4,16,30,0) 62%,rgba(4,16,30,.45) 100%) !important;}
+.hero-inner h1,.hero-kicker{text-shadow:0 1px 18px rgba(4,16,30,.55);}
+.hero-kicker{color:#fff;}
+@media (max-width:560px){.hero-scrim{background:linear-gradient(180deg,rgba(4,16,30,0) 40%,rgba(4,16,30,.72) 82%,rgba(4,16,30,.85) 100%) !important;}}
+
+.hero-scrim{background:linear-gradient(90deg,rgba(4,16,30,.62) 0%,rgba(4,16,30,.46) 32%,rgba(4,16,30,0) 62%),linear-gradient(180deg,rgba(4,16,30,0) 60%,rgba(4,16,30,.45) 100%) !important;}
+.hero-inner h1{font-weight:500;text-shadow:0 2px 22px rgba(4,16,30,.7),0 1px 3px rgba(4,16,30,.45);}
+@media (max-width:560px){.hero-scrim{background:linear-gradient(180deg,rgba(4,16,30,0) 30%,rgba(4,16,30,.66) 62%,rgba(4,16,30,.82) 100%) !important;}}
+html[lang=ru] nav.links{gap:14px;}
+@media (max-width:1120px){html[lang=ru] nav.links{gap:0;}}
+@media (min-width:561px){.hero-scrim{background:radial-gradient(62% 68% at 12% 84%,rgba(4,16,30,.74) 0%,rgba(4,16,30,.56) 42%,rgba(4,16,30,0) 100%),linear-gradient(180deg,rgba(4,16,30,0) 64%,rgba(4,16,30,.4) 100%) !important;}}

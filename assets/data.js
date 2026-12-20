@@ -78,7 +78,7 @@
       each('a[href^="tel:"]', function (a) { a.setAttribute('href', 'tel:' + String(N.telefon).replace(/[^\d+]/g, '')); });
     }
     var shior = ru ? N.shior_ru : N.shior_uz;
-    if (shior) each('[data-shior]', function (e) { e.textContent = shior; });
+    if (shior) each('[data-shior]', function (e) { if (e.textContent.trim() !== shior) e.textContent = shior; });
     if (N.ariza_havola && /^https?:\/\//.test(N.ariza_havola)) {
       each('a[data-ariza]', function (a) { a.setAttribute('href', N.ariza_havola); });
     }
