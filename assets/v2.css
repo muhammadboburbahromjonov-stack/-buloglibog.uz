@@ -145,13 +145,6 @@ nav.links a:hover:after{transform:scaleX(1);transform-origin:left;}
 .faq-item summary{transition:color .3s ease, padding-left .5s var(--ease-soft);}
 .faq-item summary:hover{padding-left:6px;}
 
-@media (prefers-reduced-motion:reduce){
-  html.js .reveal,html.js .reveal-stagger > *{opacity:1 !important;transform:none !important;transition:none !important;clip-path:none !important;}
-  html.js .img-reveal img{transform:none !important;}
-  .breakshot img{top:0 !important;height:100% !important;transform:none !important;}
-  *{transition:none !important;animation:none !important;}
-}
-
 /* ===== utility bar + header ===== */
 .utility-bar{background:var(--dark-bg);color:var(--dark-faint);font-size:12.5px;}
 .utility-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;gap:14px;flex-wrap:wrap;}
@@ -627,7 +620,6 @@ html.js:not(.tayyor) .hero h1{opacity:0;}
 /* ochilish */
 html.js .reveal.bolak{opacity:1;transform:none;transition:none;}
 html.js .kel{opacity:0;transform:translate3d(0,26px,0);transition:opacity .55s ease var(--d,0ms),transform .75s var(--ease-soft) var(--d,0ms);}
-html.js .kel.yon{transform:translate3d(60px,0,0);}
 html.js .bolak.is-visible .kel,html.js .kel.is-visible{opacity:1;transform:none;}
 html.js .reveal-stagger > *{transform:translate3d(0,28px,0);transition:opacity .55s ease,transform .75s var(--ease-soft);}
 html.js .reveal-stagger.is-visible > *{transform:none;}
@@ -654,8 +646,8 @@ html.js .reveal .eyebrow:before{width:22px;margin-right:12px;transition:none;}
 .hero-dots .dot i{width:100%;transform:scaleX(0);transform-origin:0 50%;}
 .hero-dots .dot.is-active i{animation:nuqta 6.5s linear forwards;} .hero-dots.paused .dot.is-active i{animation:none;transform:none;}
 @keyframes nuqta{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@media (prefers-reduced-motion:no-preference){.hero-bg .slide.yaqin{animation:zum 9s linear both;}}
 @media (min-width:761px) and (prefers-reduced-motion:no-preference){
-  .hero-bg .slide.yaqin{animation:zum 9s linear both;}
   @supports (animation-timeline:scroll()){
     .hero-bg{animation:paral linear both;animation-timeline:scroll(root);animation-range:0 100vh;}
   }
@@ -702,10 +694,16 @@ html.js .well:not(.kotarilmoqda):not(.toldi) .suv{transform:scaleY(0);} .kotaril
 @keyframes tomchi{0%{transform:translate3d(0,0,0);opacity:0;}8%{opacity:1;}25%{transform:translate3d(calc(var(--x)*.25),-30px,0);}50%{transform:translate3d(calc(var(--x)*.55),-40px,0);}75%{transform:translate3d(calc(var(--x)*.8),-28px,0);opacity:1;}100%{transform:translate3d(var(--x),4px,0);opacity:0;}}
 .well-badge b{font-variant-numeric:tabular-nums;}
 .lb.open img{animation:lbKel .25s ease both;} @keyframes lbKel{from{opacity:0;}}
+/* Telefon quvvat tejash / "animatsiyani kamaytirish" rejimida: surilish va yaqinlashish yo'q, yumshoq paydo bo'lish qoladi */
 @media (prefers-reduced-motion:reduce){
-  html.js .kel,.soz i,html.js .reveal,html.js .img-reveal,html.js .well .suv{opacity:1 !important;transform:none !important;}
-  .nur,.tomchilar{display:none;}
+  html{scroll-behavior:auto;}
+  html.js .kel,html.js .kel.yon,html.js .reveal-stagger > *,html.js .img-reveal,html.js .img-reveal img{transform:none;}
+  html.js .kel,html.js .reveal-stagger > *,html.js .img-reveal{transition:opacity .9s ease var(--d,0ms);}
+  .soz i{transform:none;opacity:0;transition:opacity .9s ease var(--d,0ms);} .bolak.is-visible .soz i{opacity:1;}
+  html.tayyor .hero .soz i,.hero-main > *:nth-child(n),.hero-peek,.hero-stats{animation-name:sokin;} html.tayyor .hero .soz i{opacity:1;}
+  .hero-main > h1{animation:none;}
 }
+@keyframes sokin{from{opacity:0;}}
 
 /* suratlar yorqin ko'rinsin: parda faqat yozuv ostida */
 .hero-scrim{background:radial-gradient(90% 75% at 0% 100%,rgba(4,16,30,.78) 0%,rgba(4,16,30,.42) 45%,rgba(4,16,30,0) 75%),linear-gradient(180deg,rgba(4,16,30,0) 62%,rgba(4,16,30,.45) 100%) !important;}
@@ -719,3 +717,39 @@ html.js .well:not(.kotarilmoqda):not(.toldi) .suv{transform:scaleY(0);} .kotaril
 html[lang=ru] nav.links{gap:14px;}
 @media (max-width:1120px){html[lang=ru] nav.links{gap:0;}}
 @media (min-width:561px){.hero-scrim{background:radial-gradient(62% 68% at 12% 84%,rgba(4,16,30,.74) 0%,rgba(4,16,30,.56) 42%,rgba(4,16,30,0) 100%),linear-gradient(180deg,rgba(4,16,30,0) 64%,rgba(4,16,30,.4) 100%) !important;}}
+
+/* ===== TELEFON: ixcham ===== */
+.yana{display:none;}
+@media (max-width:560px){
+  html.js .kel,html.js .reveal-stagger > *{transition-duration:.8s,1s;}
+  .intro,.directions,.expertise,.story,.grounds,.water,.packages,.faq,.booking{padding-top:40px;padding-bottom:40px;}
+  .section-head{margin-bottom:20px;} .section-head h2,.expertise h2,.booking h2,.story h2,.water h2,.intro h2{font-size:26px;margin-top:6px;}
+  .section-head p:not(.eyebrow),.water-lead,.intro p{font-size:16px;line-height:1.5;margin-top:10px;}
+  .faqat-katta,.directions .section-head p:not(.eyebrow){display:none !important;}
+  .intro-grid{gap:4px;} .intro-pics{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;} .intro-pics figure{height:150px;} .intro-pics .pic-cap{font-size:14px;margin-top:6px;line-height:1.3;}
+  .dir-grid{grid-template-columns:1fr 1fr !important;} .dir-card{padding:14px;min-height:84px;} .dir-card h4{font-size:17px;margin-top:4px;} .dir-card p,.dir-card .go{display:none;}
+  .exp-grid{gap:10px;} .doc-row{padding:11px 0;gap:0;} .doc-row h4{font-size:18px;} .doc-row span{font-size:15px;}
+  .story .timeline{margin-top:16px;} .story .tl-item{grid-template-columns:74px 1fr;gap:10px;padding:12px 0;align-items:baseline;} .story .tl-year{font-size:21px;} .tl-item h4{font-size:17px;margin:0;} .tl-item p{display:none;}
+  .story-quote{margin-top:16px;} .story-quote p{font-size:17px;}
+  .gal-head-row{margin-bottom:14px;gap:12px;} .gal-nav{display:none;} .gal-card figure{height:230px;} .gal-card figcaption{padding:8px 2px 0;}
+  .water-grid{gap:18px;} .well{max-width:250px;} .water-facts{grid-template-columns:1fr 1fr;gap:0 16px;margin-top:16px;} .water-facts div{padding:9px 0;} .water-facts dd{font-size:15.5px;line-height:1.35;}
+  .pkg-card{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 14px;} .pkg-card .pkg-name{font-size:18px;white-space:nowrap;} .pkg-card .pkg-days{margin:0;text-align:right;line-height:1.3;} .pkg-card ul{display:none;}
+  table.rooms{margin-top:16px;} .rooms-note{font-size:15px;line-height:1.45;}
+  .trust{padding:24px 0;} .trust-row{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;} .trust-item{font-size:14px;line-height:1.35;} .trust-item b{font-size:15px;}
+  .faq-item summary{padding:14px 0;font-size:17px;line-height:1.3;} .faq-item p{font-size:16px;padding-bottom:16px;}
+  .faq-list.qisqa .faq-item:nth-of-type(n+5){display:none;}
+  .faq-list.qisqa + .yana{display:block;width:100%;margin-top:16px;padding:14px;border:1px solid var(--line);background:var(--surface);color:var(--accent-deep);font:600 16px var(--font-body);}
+  .booking-grid{gap:18px;} .contact-row{padding:11px 0;font-size:16px;} .action{padding:14px 16px;} .a-t b{font-size:17px;}
+  footer.site{padding:28px 0 20px;} .foot-grid > div:not(:first-child){display:none;} .foot-bottom{margin-top:18px;padding-top:14px;}
+}
+@media (max-width:560px){
+  /* narx jadvali ag'dariladi: qatorda kunlar, ustunda xonalar, hammasi ekranga sig'adi */
+  table.rooms{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);grid-template-columns:auto 1fr 1fr 1fr;font-size:16px;}
+  table.rooms thead,table.rooms tbody,table.rooms tr{display:contents;}
+  table.rooms th,table.rooms td{padding:12px 6px;text-align:right;display:flex;align-items:center;justify-content:flex-end;} table.rooms thead th{justify-content:flex-start;padding-left:10px;font-size:15px;}
+  table.rooms td:first-child{justify-content:flex-end;background:var(--dark-2);color:#fff;border-color:var(--dark-2);}
+  html[lang=ru] .story .tl-item{grid-template-columns:92px 1fr;}
+}
+@media (max-width:370px){table.rooms{font-size:15px;} table.rooms th,table.rooms td{padding:12px 4px;}}
+@media (max-width:560px){table.rooms{font-size:15px;} table.rooms th,table.rooms td{padding:12px 5px;} table.rooms thead th{padding-left:8px;font-size:14.5px;white-space:nowrap;} table.rooms thead th:first-child{white-space:normal;line-height:1.2;}}
+@media (max-width:400px){html[lang=ru] table.rooms{font-size:14.5px;} html[lang=ru] table.rooms th,html[lang=ru] table.rooms td{padding:12px 3px;} html[lang=ru] table.rooms thead th{font-size:14px;padding-left:5px;}}

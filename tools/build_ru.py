@@ -693,6 +693,7 @@ T.update({
 "№073119 (L-29081093)": "№073119 (L-29081093)",
 "Mineral suvli vanna narxga kiradimi?": "Входят ли в цену минеральные ванны?",
 "Ha, kunlik narxga kiradi. Nechta vanna va qanday qabul qilishni shifokor belgilaydi.": "Да, входят в цену за сутки. Сколько ванн и как их принимать, определяет врач.",
+"Davolash yo'nalishi va kurs davomiyligini shifokor belgilaydi. Har kuni ko'rik, fizioterapiya, uy taomi va 24 soat hamshira nazorati.": "Направление лечения и длительность курса определяет врач. Ежедневный осмотр, физиотерапия, домашнее питание и уход медсестёр 24 часа.",
 })
 KEEP = {"UZ", "RU", "Telegram", "Buloglibog' chiroyi", "Plus Code: GXGQ+3M4", "website", "https://buloglibog.uz/images/banner/K_F_9181.jpg"}
 
@@ -732,7 +733,7 @@ for src, dst, other_uz in [("index.html", "ru.html", "index.html"), ("tabiat.htm
     s = s.replace('<link rel="canonical" href="https://buloglibog.uz/" />', '<link rel="canonical" href="https://buloglibog.uz/ru.html" />')
     s = s.replace('<meta property="og:url" content="https://buloglibog.uz/" />', '<meta property="og:url" content="https://buloglibog.uz/ru.html" />')
     s = s.replace('<link rel="canonical" href="https://buloglibog.uz/tabiat.html" />', '<link rel="canonical" href="https://buloglibog.uz/tabiat-ru.html" />')
-    s = re.sub(r'<link href="https://fonts[^>]*>', '<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">', s)
+    s = re.sub(r'<link href="https://fonts[^>]*>', '<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">', s)
     s = s.replace('data-suffix=" m"', 'data-suffix=" м"')
     # JS strings
     for a, b in [("\" — Buloglibog' chiroyi sanatoriyasi\"", "\" — санаторий «Buloglibog' chiroyi»\""),

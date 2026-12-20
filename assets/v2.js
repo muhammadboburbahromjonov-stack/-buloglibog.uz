@@ -2,7 +2,8 @@
 (function(){
   var d=document, ru=d.documentElement.lang==='ru';
   var $=function(s,k){ return (k||d).querySelector(s); }, $$=function(s,k){ return [].slice.call((k||d).querySelectorAll(s)); };
-  var tinch=(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !('IntersectionObserver' in window);
+  // "Animatsiyani kamaytirish" (ko'p telefonda quvvat tejash yoqadi) CSS'da yumshoq variantga o'tadi; butunlay o'chish faqat juda eski brauzerda
+  var tinch=!('IntersectionObserver' in window);
   var header=$('header.site'), hero=$('.hero');
 
   /* ---------- Ekranga kirganda ochilish ---------- */
@@ -42,12 +43,12 @@
         var t=en.target; io.unobserve(t); t.classList.add('is-visible');
         if(!t.matches('.well,.img-reveal')) setTimeout(function(){ tozala(t); },1500);
       });
-    },{rootMargin:'0px 0px -6% 0px'});
+    },{rootMargin:'0px 0px -10% 0px'});
     $$('.masonry button').forEach(function(b,i){ b.classList.add('kel'); b.style.setProperty('--d',i%3*55+'ms'); jami.push(b); });
     jami.forEach(function(e){ io.observe(e); });
     var h1=$('.hero h1'); if(h1) sozlar(h1);
   }
-  d.documentElement.classList.add('tayyor');
+  d.documentElement.classList.add('js','tayyor'); // internet sekin bo'lib, 'js' olib tashlangan bo'lsa ham qaytadi
 
   /* ---------- Tepa qism soyasi ---------- */
   if(header && 'IntersectionObserver' in window){
@@ -123,6 +124,13 @@
       function up(){ removeEventListener('pointermove',mv); removeEventListener('pointerup',up); removeEventListener('pointercancel',up); g.classList.remove('ushlandi'); }
       addEventListener('pointermove',mv); addEventListener('pointerup',up); addEventListener('pointercancel',up);
     });
+  })();
+
+  /* ---------- Telefonda savollarning bir qismi yig'iq turadi ---------- */
+  (function(){
+    var f=$('.faq-list'); if(!f) return;
+    var b=d.createElement('button'); b.type='button'; b.className='yana'; b.textContent=ru?'Показать все вопросы':"Barcha savollarni ko'rsatish";
+    f.classList.add('qisqa'); f.after(b); b.addEventListener('click',function(){ f.classList.remove('qisqa'); });
   })();
 
   /* ---------- Telefon menyusi ---------- */
