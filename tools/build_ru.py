@@ -633,7 +633,7 @@ T.update({
 "Naqd pul, plastik karta yoki bank o'tkazmasi orqali.": "Наличными, картой или банковским переводом.",
 "Narxlar 1 kishi uchun, so'mda. Hamrohlik qiluvchi shaxs uchun narx alohida hisoblanadi. Xona qulayliklari va qo'shimcha xizmatlar bo'yicha menejer aniqlab beradi.": "Цены указаны за 1 человека, в сумах. Для сопровождающего цена считается отдельно. Об удобствах номера и дополнительных услугах расскажет менеджер.",
 "Narxlar →": "Цены →",
-"Narxlarga joylashtirish, kunlik 3 mahal ovqat, shifokor ko'rigi, fizioterapiya va 24/7 hamshiralik kiradi. Analiz, UZI va mashg'ulotlar alohida to'lanadi.": "В цену входят проживание, 3-разовое питание, осмотр врача, физиотерапия и уход медсестёр 24/7. Анализы, УЗИ и занятия оплачиваются отдельно.",
+"Narxlarga joylashtirish, kunlik 3 mahal ovqat, shifokor ko'rigi, fizioterapiya, mineral suvli vanna va 24/7 hamshiralik kiradi. Analiz, UZI va mashg'ulotlar alohida to'lanadi.": "В цену входят проживание, 3-разовое питание, осмотр врача, физиотерапия, минеральные ванны и уход медсестёр 24/7. Анализы, УЗИ и занятия оплачиваются отдельно.",
 "Nevrologik tekshiruv va tiklanish": "Неврологическое обследование и восстановление",
 "O'z qudug'i va bog'i bilan hozirgi bino qurib bitkazildi.": "Построен нынешний корпус с собственной скважиной и садом.",
 "O'zR Sog'liqni saqlash vazirligi": "Министерство здравоохранения РУз",
@@ -691,6 +691,8 @@ T.update({
 "«Har yili oilam bilan kelardim, endi o'rtoqlarimga ham tavsiya qildim.»": "«Каждый год приезжал с семьёй, а теперь посоветовал и друзьям.»",
 "· Dush–Shan 9:00–17:00": "· Пн–Сб 9:00–17:00",
 "№073119 (L-29081093)": "№073119 (L-29081093)",
+"Mineral suvli vanna narxga kiradimi?": "Входят ли в цену минеральные ванны?",
+"Ha, kunlik narxga kiradi. Nechta vanna va qanday qabul qilishni shifokor belgilaydi.": "Да, входят в цену за сутки. Сколько ванн и как их принимать, определяет врач.",
 })
 KEEP = {"UZ", "RU", "Telegram", "Buloglibog' chiroyi", "Plus Code: GXGQ+3M4", "website", "https://buloglibog.uz/images/banner/K_F_9181.jpg"}
 

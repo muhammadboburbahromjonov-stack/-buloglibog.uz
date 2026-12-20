@@ -117,7 +117,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', 'Suratni kattalashtirish ' + (i + 1));
-    b.innerHTML = '<img src="images/tabiat/' + name + '" alt="Sanatoriya hududi — surat ' + (i + 1) + '" loading="lazy" />';
+    b.innerHTML = '<img decoding="async" src="images/tabiat/' + name.replace('.webp', '-k.webp') + '" alt="Sanatoriya hududi — surat ' + (i + 1) + '" loading="lazy" />';
     b.addEventListener('click', function () { open(i); });
     gallery.appendChild(b);
   });
